@@ -11,7 +11,7 @@ Publicado en Vercel: <https://salon-nails-delta.vercel.app/> (rama `main`).
 | Rama / etiqueta | Qué contiene |
 | --- | --- |
 | `main` | Lo que está publicado en Vercel |
-| `rediseno-mually` | Diseño nuevo de Mually Nails (calculadora, paleta durazno/crema/vino) |
+| `rediseno-mually` | Diseño nuevo de Mually Nails (calculadora, paleta durazno/crema/vino). Vista previa: <https://salon-nails-git-rediseno-mually-walden6.vercel.app/> |
 | `diseno-original` · etiqueta `v1-diseno-original` | Diseño anterior ("Rosé Nail Studio"), guardado para poder volver a él |
 
 ## Tecnologías
@@ -45,8 +45,8 @@ Todo el contenido editable está en `src/data/`:
 
 | Archivo | Qué contiene |
 | --- | --- |
-| `business.ts` | Nombre, lema, teléfono, **WhatsApp**, ubicación, horario, abono, Instagram, enlace al calendario de disponibilidad y **`demoMode`** |
-| `services.ts` | Los 4 sistemas (Esmaltado Gel, Builder Gel, Soft Gel, Poly Gel): descripción y **precio** |
+| `business.ts` | Nombre, lema, teléfono, **WhatsApp**, ubicación, horario ("Con previa cita"), abono, Instagram, enlace al calendario de disponibilidad y **`demoMode`** |
+| `services.ts` | Los 5 sistemas (Esmaltado Gel, Rubber, Builder Gel, Soft Gel, Poly Gel): descripción, foto y **precio** |
 | `pricing.ts` | Calculadora: **tipos de manicura** y **extras** (retiro, diseño, piedrería, sticker, French, ojo de gato, largo) |
 | `content.ts` | Textos del inicio, calculadora, "Sobre mí", **políticas** y galería |
 | `gallery.ts` | Fotos de la galería |
@@ -54,14 +54,15 @@ Todo el contenido editable está en `src/data/`:
 
 ### Precios y contenido de ejemplo
 
-Todo lo que es provisional está marcado en el código y se muestra en la web con la etiqueta **"Ejemplo"**:
+Los precios de manicura, sistemas y extras son los reales de la calculadora de Mually Nails (Google Apps Script). Para un servicio sin precio definido, pon `price: null`: la web mostrará "Precio por estimar" y no lo incluirá en la calculadora.
 
-- `services.ts`: precios de los 4 sistemas (`priceIsExample: true`).
-- `pricing.ts`: manicura "Básica" (`isExample: true`). La manicura con exfoliación (USD 8.00) y todos los extras son los de la calculadora actual de Mually Nails.
-- `gallery.ts`: fotos de Unsplash (`isExample: true`). Las fotos "Ojo de gato" y "French en una uña" son trabajos reales.
+Lo provisional se muestra en la web con una etiqueta:
+
+- `gallery.ts`: fotos de Unsplash (`isExample: true`), con la etiqueta "Ejemplo · Precio por estimar". Son propuestas de próximos diseños. Las fotos "Ojo de gato" y "French en una uña" son trabajos reales.
 - `testimonials.ts`: las tres opiniones.
+- Rubber y Poly Gel aún no tienen foto propia y muestran una ilustración. La foto de Poly Gel del sitio de Google no se usa porque tiene la marca de agua de otra artista.
 
-Para cambiar un precio, edita el número y pon `priceIsExample: false` (o quita `isExample`). Cuando todo sea real, pon `demoMode: false` en `business.ts`.
+Cuando todo sea real, pon `demoMode: false` en `business.ts`.
 
 ### Imágenes
 
@@ -81,7 +82,7 @@ Funciona en el navegador, sin servidor y sin costo. La clienta elige manicura y 
 
 ## Formulario de citas
 
-Valida nombre, teléfono, servicio, fecha y hora dentro del horario.
+Pide nombre, teléfono, servicio, fecha y horario preferido (mañana, tarde o noche). No hay horario fijo porque se atiende con previa cita.
 
 - **Sin configuración (opción gratuita, la actual):** al enviar, se abre WhatsApp con la solicitud ya escrita.
 - **Con webhook:** si defines `RESERVAS_WEBHOOK_URL` en las variables de entorno de Vercel, cada solicitud se envía como `POST` JSON a esa URL. Puede ser Make, Zapier, n8n o un Google Apps Script que la guarde en Google Sheets. Después de cambiar la variable, vuelve a desplegar.

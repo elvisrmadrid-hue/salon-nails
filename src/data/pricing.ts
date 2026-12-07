@@ -5,19 +5,17 @@
  * - Paso 02 (sistema): se toma de `services.ts`.
  * - Paso 03 (extras): `extras`.
  *
- * Los valores con `isExample: true` son provisionales y se muestran con la etiqueta "Ejemplo".
- * Los extras y la manicura con exfoliación vienen de la calculadora actual de Mually Nails.
+ * Todos los valores son los de la calculadora de Mually Nails (Google Apps Script, diciembre 2026).
  */
 
 export type ManicureType = {
   id: string;
   name: string;
   price: number;
-  isExample?: boolean;
 };
 
 export const manicureTypes: ManicureType[] = [
-  { id: "basica", name: "Básica", price: 6, isExample: true },
+  { id: "regular", name: "Regular", price: 6 },
   { id: "con-exfoliacion", name: "Con exfoliación", price: 8 },
 ];
 
@@ -29,7 +27,6 @@ export type Extra =
       name: string;
       price: number;
       unit: string;
-      isExample?: boolean;
     }
   | {
       /** Se indica una cantidad (uñas, piezas, unidades…). */
@@ -40,7 +37,6 @@ export type Extra =
       unit: string;
       /** Cantidad máxima permitida. */
       max: number;
-      isExample?: boolean;
     };
 
 export const extras: Extra[] = [

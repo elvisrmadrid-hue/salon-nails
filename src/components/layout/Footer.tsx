@@ -2,7 +2,6 @@ import { business, navLinks } from "@/data/business";
 import { Logo } from "@/components/layout/Logo";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { fullAddress } from "@/lib/links";
-import { groupedHours } from "@/lib/hours";
 
 export function Footer() {
   return (
@@ -28,15 +27,9 @@ export function Footer() {
         </nav>
 
         <div>
-          <h2 className="font-display text-xl text-white">Horario</h2>
-          <dl className="mt-4 space-y-2.5">
-            {groupedHours().map((g) => (
-              <div key={g.days}>
-                <dt className="text-sm text-white/60">{g.days}</dt>
-                <dd>{g.hours} · según disponibilidad</dd>
-              </div>
-            ))}
-          </dl>
+          <h2 className="font-display text-xl text-white">Citas</h2>
+          <p className="mt-4">{business.schedule.title}</p>
+          <p className="text-sm text-white/60">{business.schedule.text}</p>
           <address className="mt-6 not-italic leading-relaxed">
             {fullAddress}
             <span className="block text-sm text-white/60">{business.address.note}</span>

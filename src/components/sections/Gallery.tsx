@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { business } from "@/data/business";
 import { gallery } from "@/data/gallery";
 import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import { galleryCta } from "@/data/content";
@@ -60,7 +59,7 @@ export function Gallery() {
                 />
                 <span className="absolute left-3 top-3">
                   {item.isExample ? (
-                    business.demoMode && <ExampleBadge />
+                    <ExampleBadge>Ejemplo · Precio por estimar</ExampleBadge>
                   ) : (
                     <span className="inline-flex items-center rounded-full bg-blush-700 px-2.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-wider text-white">
                       Trabajo real
@@ -122,7 +121,8 @@ export function Gallery() {
               <figcaption className="mt-4 text-center">
                 <span className="block font-display text-2xl">{current.title}</span>
                 <span className="text-sm text-white/75">
-                  {current.style} · {index! + 1} / {gallery.length}
+                  {current.style}
+                  {current.isExample ? " · Ejemplo, precio por estimar" : " · Trabajo real"} · {index! + 1} / {gallery.length}
                 </span>
               </figcaption>
             </figure>

@@ -12,11 +12,9 @@ export type QuoteSelection = {
 
 export const emptySelection: QuoteSelection = { manicureId: "", serviceId: "", extras: {} };
 
-export type QuoteLine = { label: string; amount: number; isExample?: boolean };
+export type QuoteLine = { label: string; amount: number };
 
-export type Quote =
-  | { complete: false }
-  | { complete: true; lines: QuoteLine[]; total: number; hasExamplePrices: boolean };
+export type Quote = { complete: false } | { complete: true; lines: QuoteLine[]; total: number };
 
 /** Suma en centavos para evitar errores de redondeo (0.1 + 0.2…). */
 const cents = (n: number) => Math.round(n * 100);
@@ -29,11 +27,11 @@ export function clampQuantity(value: number, max: number): number {
 export function computeQuote(sel: QuoteSelection): Quote {
   const manicure = manicureTypes.find((m) => m.id === sel.manicureId);
   const service = getService(sel.serviceId);
-  if (!manicure || !service) return { complete: false };
+  if (!manicure || !service || service.price === null) return { complete: false };
 
   const lines: QuoteLine[] = [
-    { label: `Manicura ${manicure.name.toLowerCase()}`, amount: manicure.price, isExample: manicure.isExample },
-    { label: service.name, amount: service.price, isExample: service.priceIsExample },
+    { label: `Manicura ${manicure.name.toLowerCase()}`, amount: manicure.price },
+    { label: service.name, amount: service.price },
   ];
 
   for (const extra of extras) {
@@ -43,12 +41,11 @@ export function computeQuote(sel: QuoteSelection): Quote {
     lines.push({
       label: extra.kind === "toggle" ? extra.name : `${extra.name} × ${qty}`,
       amount: (cents(extra.price) * qty) / 100,
-      isExample: extra.isExample,
     });
   }
 
   const total = lines.reduce((sum, l) => sum + cents(l.amount), 0) / 100;
-  return { complete: true, lines, total, hasExamplePrices: lines.some((l) => l.isExample) };
+  return { complete: true, lines, total };
 }
 
 /** Mensaje de WhatsApp con la cotización, listo para enviar. */

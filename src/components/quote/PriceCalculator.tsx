@@ -4,14 +4,12 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { business } from "@/data/business";
 import { calculator } from "@/data/content";
 import { extras, manicureTypes, type Extra } from "@/data/pricing";
-import { services } from "@/data/services";
+import { pricedServices } from "@/data/services";
 import { QUOTE_SERVICE_EVENT } from "@/lib/events";
 import { formatPrice, whatsappUrl } from "@/lib/links";
 import { buildQuoteMessage, clampQuantity, computeQuote, emptySelection, type QuoteSelection } from "@/lib/quote";
 import { ButtonLink } from "@/components/ui/Button";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-
-const exampleTag = (isExample?: boolean) => (business.demoMode && isExample ? " · ejemplo" : "");
 
 export function PriceCalculator() {
   const [selection, setSelection] = useState<QuoteSelection>(emptySelection);
@@ -21,7 +19,7 @@ export function PriceCalculator() {
   useEffect(() => {
     const onSelect = (e: Event) => {
       const id = (e as CustomEvent<string>).detail;
-      if (services.some((s) => s.id === id)) setSelection((s) => ({ ...s, serviceId: id }));
+      if (pricedServices.some((s) => s.id === id)) setSelection((s) => ({ ...s, serviceId: id }));
     };
     window.addEventListener(QUOTE_SERVICE_EVENT, onSelect);
     return () => window.removeEventListener(QUOTE_SERVICE_EVENT, onSelect);
@@ -46,7 +44,6 @@ export function PriceCalculator() {
           {manicureTypes.map((m) => (
             <option key={m.id} value={m.id}>
               {m.name} — {formatPrice(m.price)}
-              {exampleTag(m.isExample)}
             </option>
           ))}
         </select>
@@ -63,10 +60,9 @@ export function PriceCalculator() {
           className="field-input text-lg"
         >
           <option value="">Selecciona una opción</option>
-          {services.map((s) => (
+          {pricedServices.map((s) => (
             <option key={s.id} value={s.id}>
               {s.name} — {formatPrice(s.price)}
-              {exampleTag(s.priceIsExample)}
             </option>
           ))}
         </select>
@@ -99,9 +95,6 @@ export function PriceCalculator() {
                 </li>
               ))}
             </ul>
-            {business.demoMode && quote.hasExamplePrices && (
-              <p className="mt-4 text-xs text-white/75">Incluye precios de ejemplo pendientes de confirmar.</p>
-            )}
             <ButtonLink
               href={whatsappUrl(buildQuoteMessage(quote))}
               variant="light"
@@ -162,7 +155,6 @@ function ExtraCard({ extra, value, onChange }: { extra: Extra; value: number; on
   const price = (
     <p id={priceId} className="mt-1 text-xs text-blush-700">
       {formatPrice(extra.price)} · {extra.unit}
-      {exampleTag(extra.isExample)}
     </p>
   );
 

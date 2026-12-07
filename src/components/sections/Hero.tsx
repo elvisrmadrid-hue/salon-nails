@@ -1,10 +1,14 @@
 import Image from "next/image";
-import heroImage from "@/assets/images/trabajo-ojo-de-gato.jpg";
+import monogram from "@/assets/brand/monograma-mually.png";
+import { business } from "@/data/business";
 import { hero, valueProps } from "@/data/content";
 import { whatsappUrl } from "@/lib/links";
 import { ButtonLink } from "@/components/ui/Button";
-import { SparkleIcon, WhatsAppIcon } from "@/components/ui/Icons";
+import { CalendarIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { HighlightIconView } from "@/components/ui/HighlightIcon";
+
+/** Colores de la "paleta" decorativa: vino, rosa, nude, bronce (ojo de gato) y pistacho (French). */
+const swatches = ["#72202d", "#d79a98", "#f0d9c8", "#9b7b52", "#a9c48a"];
 
 export function Hero() {
   return (
@@ -32,22 +36,41 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:150ms] lg:max-w-none">
-          <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-arch border border-blush-400/50" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-arch shadow-soft">
-            <Image
-              src={heroImage}
-              alt="Manos con uñas almendra en efecto ojo de gato color bronce, trabajo de Mually Nails"
-              fill
-              priority
-              placeholder="blur"
-              sizes="(min-width: 1024px) 45vw, (min-width: 640px) 28rem, 90vw"
-              className="object-cover object-[35%_center]"
-            />
+        {/* Composición decorativa (sin foto): arco vino con el monograma y una paleta de colores. */}
+        <div aria-hidden="true" className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:150ms] lg:max-w-[30rem]">
+          <div className="absolute inset-0 translate-x-4 translate-y-4 rounded-arch border border-blush-400/50" />
+          <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden rounded-arch bg-gradient-to-b from-blush-800 via-blush-700 to-blush-500 shadow-soft">
+            {/* Anillos y destellos */}
+            <div className="absolute left-1/2 top-[38%] h-[70%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/15" />
+            <div className="absolute left-1/2 top-[38%] h-[52%] w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
+            <div className="absolute -bottom-24 left-1/2 h-64 w-[130%] -translate-x-1/2 rounded-[100%] bg-nude-200/15 blur-2xl" />
+            <Sparkle className="left-[16%] top-[20%] h-6 w-6 text-white/70" />
+            <Sparkle className="right-[18%] top-[30%] h-4 w-4 text-gold-300" />
+            <Sparkle className="bottom-[30%] left-[22%] h-3 w-3 text-white/60" />
+            <Sparkle className="bottom-[24%] right-[14%] h-7 w-7 text-white/50" />
+
+            <Image src={monogram} alt="" priority sizes="320px" className="relative -mt-24 h-auto w-3/5 brightness-0 invert" />
+            <p className="relative mt-5 text-xs uppercase tracking-[0.4em] text-white/80">{business.tagline}</p>
+
+            {/* Paleta de "uñas" */}
+            <div className="absolute bottom-[17%] flex items-end gap-3 sm:gap-4">
+              {swatches.map((color, i) => (
+                <svg
+                  key={color}
+                  viewBox="0 0 40 64"
+                  className="w-8 drop-shadow-md sm:w-10"
+                  style={{ transform: `translateY(${[6, 0, -4, 0, 6][i]}px) rotate(${[-12, -6, 0, 6, 12][i]}deg)` }}
+                >
+                  <path d="M20 2C9 2 4 16 4 30v20a12 12 0 0 0 12 12h8a12 12 0 0 0 12-12V30C36 16 31 2 20 2z" fill={color} />
+                  <path d="M13 14c2-5 5-7 7-7" stroke="#fff" strokeOpacity=".55" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+                </svg>
+              ))}
+            </div>
           </div>
+
           <div className="absolute -bottom-6 left-0 flex max-w-[17rem] items-center gap-3 rounded-2xl bg-cream/95 p-4 shadow-card backdrop-blur sm:-left-10">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-blush-100 text-blush-700">
-              <SparkleIcon />
+              <CalendarIcon />
             </span>
             <p className="text-sm leading-snug">
               <strong className="block font-medium text-ink">{hero.badgeTitle}</strong>
@@ -78,5 +101,14 @@ export function Hero() {
         </ul>
       </div>
     </section>
+  );
+}
+
+/** Destello de cuatro puntas, como la estrella del logo. */
+function Sparkle({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`absolute ${className}`} fill="currentColor">
+      <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0z" />
+    </svg>
   );
 }

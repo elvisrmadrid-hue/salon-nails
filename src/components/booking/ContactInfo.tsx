@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { business } from "@/data/business";
-import { groupedHours } from "@/lib/hours";
 import { formatPrice, fullAddress, whatsappUrl } from "@/lib/links";
 import { ButtonLink } from "@/components/ui/Button";
 import { CalendarIcon, ClockIcon, MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -40,16 +39,9 @@ export function ContactInfo() {
             <address className="not-italic">{fullAddress}</address>
             <p className="mt-1 text-sm text-ink-soft">{business.address.note}</p>
           </Item>
-          <Item icon={<ClockIcon />} label="Horario flexible">
-            <dl className="space-y-1">
-              {groupedHours().map((g) => (
-                <div key={g.days} className="flex flex-wrap justify-between gap-x-4">
-                  <dt>{g.days}</dt>
-                  <dd className={g.hours === "Cerrado" ? "text-ink-soft" : "font-medium"}>{g.hours}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="mt-1 text-sm text-ink-soft">Según la disponibilidad del calendario.</p>
+          <Item icon={<ClockIcon />} label="Horario">
+            <p className="font-medium">{business.schedule.title}</p>
+            <p className="mt-1 text-sm text-ink-soft">{business.schedule.text}</p>
           </Item>
         </ul>
         <div className="mt-7 border-t border-nude-300/70 pt-6">

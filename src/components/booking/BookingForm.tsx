@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { business } from "@/data/business";
 import { services } from "@/data/services";
 import {
@@ -13,7 +13,7 @@ import {
   type BookingRequest,
   type BookingResponse,
 } from "@/lib/booking";
-import { addDays, formatDateLong, formatTime, getTimeSlots, toISODate, toMinutes } from "@/lib/hours";
+import { addDays, formatDateLong, toISODate } from "@/lib/hours";
 import { formatPrice, whatsappUrl } from "@/lib/links";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { CheckIcon, InfoIcon, WhatsAppIcon } from "@/components/ui/Icons";
@@ -23,8 +23,7 @@ type Status = "idle" | "submitting" | "sent" | "whatsapp" | "not_configured" | "
 
 const FIELD_ORDER: BookingField[] = ["name", "phone", "serviceId", "date", "time", "notes"];
 const isService = (id: string | null): id is string => !!id && services.some((s) => s.id === id);
-const closedDays = business.hours.filter((d) => !d.hours).map((d) => d.label.toLowerCase());
-const dateHint = closedDays.length ? `Cerrado: ${closedDays.join(", ")}.` : undefined;
+const dateHint = "Con previa cita: te confirmo si ese día hay espacio.";
 const noSubscribe = () => () => {};
 
 /**
@@ -65,19 +64,10 @@ export function BookingForm({ webhookConfigured = false }: { webhookConfigured?:
       statusRef.current?.focus();
   }, [status]);
 
-  const validate = (data: BookingRequest) => validateBooking(data, { earliest: new Date(), now: new Date() });
-
-  const availableSlots = useMemo(() => {
-    const slots = getTimeSlots(values.date);
-    if (values.date !== today) return slots;
-    const now = new Date();
-    const nowMinutes = now.getHours() * 60 + now.getMinutes();
-    return slots.filter((t) => toMinutes(t) > nowMinutes);
-  }, [values.date, today]);
+  const validate = (data: BookingRequest) => validateBooking(data, { earliest: new Date() });
 
   const update = (field: BookingField, value: string) => {
     const next = { ...values, [field]: value };
-    if (field === "date" && !getTimeSlots(value).includes(next.time)) next.time = "";
     setValues(next);
     if (status !== "submitting") setStatus("idle");
 
@@ -86,11 +76,8 @@ export function BookingForm({ webhookConfigured = false }: { webhookConfigured?:
       const updated = { ...prev };
       // Campos con error visible: se re-validan mientras se escribe.
       if (prev[field]) updated[field] = result[field];
-      // La fecha se valida al momento para avisar si el salón está cerrado.
-      if (field === "date") {
-        updated.date = value ? result.date : undefined;
-        updated.time = undefined;
-      }
+      // La fecha se valida al momento (pasada o demasiado lejana).
+      if (field === "date") updated.date = value ? result.date : undefined;
       return updated;
     });
   };
@@ -155,7 +142,7 @@ export function BookingForm({ webhookConfigured = false }: { webhookConfigured?:
         <h3 className="mt-6 font-display text-3xl font-semibold text-ink">¡Solicitud enviada!</h3>
         <p className="mx-auto mt-3 max-w-md leading-relaxed text-ink-soft">
           Gracias, {submitted.name}. Recibimos tu solicitud de <strong className="text-ink">{getServiceName(submitted.serviceId)}</strong>{" "}
-          para el {formatDateLong(submitted.date)} a las {formatTime(submitted.time)}.
+          para el {formatDateLong(submitted.date)} ({submitted.time.toLowerCase()}).
         </p>
         <p className="mx-auto mt-4 max-w-md rounded-2xl bg-white p-4 text-sm leading-relaxed text-ink">
           <strong>Tu cita aún no está confirmada.</strong> Te escribiré al {submitted.phone} para confirmarla según la
@@ -238,7 +225,6 @@ export function BookingForm({ webhookConfigured = false }: { webhookConfigured?:
             {services.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.name}
-                {s.duration ? ` · ${s.duration}` : ""}
               </option>
             ))}
           </select>
@@ -261,25 +247,24 @@ export function BookingForm({ webhookConfigured = false }: { webhookConfigured?:
           />
         </Field>
 
-        <Field id="time" label="Hora preferida" required error={errors.time}>
+        <Field id="time" label="Horario preferido" required error={errors.time}>
           <select
             id="time"
             name="time"
             required
-            disabled={!values.date || !!errors.date || availableSlots.length === 0}
             value={values.time}
             onChange={(e) => update("time", e.target.value)}
             onBlur={() => blur("time")}
             aria-invalid={!!errors.time}
             aria-describedby={describedBy("time")}
-            className="field-input disabled:cursor-not-allowed disabled:bg-nude-100"
+            className="field-input"
           >
             <option value="" disabled>
-              {!values.date ? "Primero elige una fecha" : availableSlots.length ? "Elige una hora" : "Sin horarios disponibles"}
+              Elige un momento del día
             </option>
-            {availableSlots.map((t) => (
+            {business.booking.timePreferences.map((t) => (
               <option key={t} value={t}>
-                {formatTime(t)}
+                {t}
               </option>
             ))}
           </select>

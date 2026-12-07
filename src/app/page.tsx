@@ -10,8 +10,6 @@ import { Policies } from "@/components/sections/Policies";
 import { Testimonials } from "@/components/sections/Testimonials";
 import { Booking } from "@/components/sections/Booking";
 
-const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-
 // Datos estructurados para buscadores (schema.org/NailSalon).
 const jsonLd = {
   "@context": "https://schema.org",
@@ -29,19 +27,11 @@ const jsonLd = {
     addressRegion: business.address.region,
     addressCountry: business.address.country,
   },
-  openingHoursSpecification: business.hours
-    .filter((d) => d.hours)
-    .map((d) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: `https://schema.org/${dayNames[d.day]}`,
-      opens: d.hours!.open,
-      closes: d.hours!.close,
-    })),
-  // Solo se publican precios reales: los de ejemplo no se envían a los buscadores.
+  // Sin horario de apertura: se atiende con previa cita.
   makesOffer: services.map((s) => ({
     "@type": "Offer",
     itemOffered: { "@type": "Service", name: s.name, description: s.description },
-    ...(s.priceIsExample ? {} : { price: s.price, priceCurrency: business.currency }),
+    ...(s.price === null ? {} : { price: s.price, priceCurrency: business.currency }),
   })),
   sameAs: business.socials.map((s) => s.url),
 };

@@ -10,15 +10,15 @@ export const hero = {
   titleAccent: "cómoda",
   titleEnd: "con lo que te gusta.",
   description:
-    "Un tiempo guardado para ti. Esmaltado en gel, Builder Gel, Soft Gel y Poly Gel en un espacio tranquilo, con atención personalizada y diseños a tu medida.",
-  badgeTitle: "Ojo de gato",
-  badgeText: "Uno de los trabajos de Mually Nails",
+    "Un tiempo guardado para ti. Esmaltado en gel, Rubber, Builder Gel, Soft Gel y Poly Gel en un espacio tranquilo, con atención personalizada y diseños a tu medida.",
+  badgeTitle: "Con previa cita",
+  badgeText: "Agenda el día que mejor te quede",
 };
 
 export const valueProps: { icon: HighlightIcon; title: string; text: string }[] = [
   { icon: "heart", title: "Atención personalizada", text: "Un espacio en casa preparado para recibirte con calma." },
   { icon: "sparkle", title: "Especialista en Builder Gel", text: "Refuerzo y estructura para tu uña natural." },
-  { icon: "clock", title: "Horario flexible", text: "De 8:00 a. m. a 8:00 p. m., según disponibilidad." },
+  { icon: "clock", title: "Con previa cita", text: "Escríbeme y agendamos según la disponibilidad del calendario." },
   { icon: "brush", title: "Diseños a tu gusto", text: "French, ojo de gato, piedrería, stickers y más." },
 ];
 

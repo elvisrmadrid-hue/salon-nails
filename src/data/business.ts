@@ -3,28 +3,17 @@
  *
  * Datos tomados de https://sites.google.com/view/muallynails (diciembre 2026).
  * Mientras `demoMode` sea `true`, el sitio muestra un aviso de que hay
- * precios y fotos de ejemplo y pide a los buscadores que no lo indexen.
+ * fotos y opiniones de ejemplo y pide a los buscadores que no lo indexen.
  */
 
-export type DayHours = {
-  /** 0 = domingo, 1 = lunes, ... 6 = sábado (igual que Date.getDay()). */
-  day: number;
-  label: string;
-  /** Formato 24 h "HH:MM". `null` = cerrado. */
-  hours: { open: string; close: string } | null;
-};
-
-/** Horario flexible publicado: de 8:00 a 20:00, según disponibilidad. */
-const flexible = { open: "08:00", close: "20:00" };
-
 export const business = {
-  /** Muestra avisos de "precios y fotos de ejemplo". Cámbialo a false cuando todo sea real. */
+  /** Muestra el aviso de "fotos y opiniones de ejemplo" y evita que Google indexe el sitio. Cámbialo a false cuando todo sea real. */
   demoMode: true,
 
   name: "Mually Nails",
   tagline: "Beauty with details",
   description:
-    "Estudio de uñas en casa en Las Américas, Panamá. Esmaltado en gel, Builder Gel, Soft Gel y Poly Gel con atención personalizada y diseños a tu gusto.",
+    "Estudio de uñas en casa en Las Américas, Panamá. Esmaltado en gel, Rubber, Builder Gel, Soft Gel y Poly Gel con atención personalizada y diseños a tu gusto.",
 
   /** Idioma y moneda para mostrar precios. */
   locale: "es-PA",
@@ -63,21 +52,15 @@ export const business = {
   /** Calendario público de Google con los días disponibles (resaltados en rosa). */
   availabilityCalendarUrl: "https://calendar.google.com/calendar/embed?src=mually.co%40gmail.com&color=%239fe1e7",
 
-  hours: [
-    { day: 1, label: "Lunes", hours: flexible },
-    { day: 2, label: "Martes", hours: flexible },
-    { day: 3, label: "Miércoles", hours: flexible },
-    { day: 4, label: "Jueves", hours: flexible },
-    { day: 5, label: "Viernes", hours: flexible },
-    { day: 6, label: "Sábado", hours: flexible },
-    { day: 0, label: "Domingo", hours: flexible },
-  ] as DayHours[],
+  /** No hay horario fijo: se atiende con previa cita. */
+  schedule: {
+    title: "Con previa cita",
+    text: "Según la disponibilidad del calendario.",
+  },
 
   booking: {
-    /** Intervalo entre horarios disponibles en el formulario (minutos). */
-    slotMinutes: 30,
-    /** Última cita posible: X minutos antes del cierre. */
-    lastSlotBeforeCloseMinutes: 90,
+    /** Momentos del día que la clienta puede preferir (no son un horario fijo). */
+    timePreferences: ["Mañana", "Tarde", "Noche"],
     /** Con cuántos días de anticipación máxima se puede pedir cita. */
     maxDaysAhead: 60,
   },

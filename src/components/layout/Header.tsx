@@ -57,7 +57,7 @@ export function Header() {
     >
       {business.demoMode && (
         <p className="bg-blush-800 px-4 py-1.5 text-center text-xs text-white/90">
-          Sitio en construcción: algunos precios, fotos y opiniones son de ejemplo.
+          Sitio en construcción: algunas fotos y opiniones son de ejemplo.
         </p>
       )}
       <div className="container flex h-16 items-center justify-between gap-6 lg:h-20">
