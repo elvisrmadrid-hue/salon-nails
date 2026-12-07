@@ -14,12 +14,12 @@ import {
   type BookingResponse,
 } from "@/lib/booking";
 import { addDays, formatDateLong, formatTime, getTimeSlots, toISODate, toMinutes } from "@/lib/hours";
-import { whatsappUrl } from "@/lib/links";
+import { formatPrice, whatsappUrl } from "@/lib/links";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { CheckIcon, InfoIcon, WhatsAppIcon } from "@/components/ui/Icons";
-import { SELECT_SERVICE_EVENT } from "@/components/booking/BookServiceLink";
+import { SELECT_SERVICE_EVENT } from "@/lib/events";
 
-type Status = "idle" | "submitting" | "sent" | "not_configured" | "error";
+type Status = "idle" | "submitting" | "sent" | "whatsapp" | "not_configured" | "error";
 
 const FIELD_ORDER: BookingField[] = ["name", "phone", "serviceId", "date", "time", "notes"];
 const isService = (id: string | null): id is string => !!id && services.some((s) => s.id === id);
@@ -27,7 +27,11 @@ const closedDays = business.hours.filter((d) => !d.hours).map((d) => d.label.toL
 const dateHint = closedDays.length ? `Cerrado: ${closedDays.join(", ")}.` : undefined;
 const noSubscribe = () => () => {};
 
-export function BookingForm() {
+/**
+ * `webhookConfigured`: si hay RESERVAS_WEBHOOK_URL, la solicitud se envía a /api/reservas.
+ * Si no, se abre WhatsApp con la solicitud ya escrita (opción gratuita, sin servidor de reservas).
+ */
+export function BookingForm({ webhookConfigured = false }: { webhookConfigured?: boolean }) {
   const [values, setValues] = useState<BookingRequest>(emptyBooking);
   const [errors, setErrors] = useState<BookingErrors>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -57,7 +61,8 @@ export function BookingForm() {
   }, []);
 
   useEffect(() => {
-    if (status === "sent" || status === "not_configured" || status === "error") statusRef.current?.focus();
+    if (status === "sent" || status === "whatsapp" || status === "not_configured" || status === "error")
+      statusRef.current?.focus();
   }, [status]);
 
   const validate = (data: BookingRequest) => validateBooking(data, { earliest: new Date(), now: new Date() });
@@ -107,8 +112,15 @@ export function BookingForm() {
       return;
     }
 
-    setStatus("submitting");
     setSubmitted(data);
+    if (!webhookConfigured) {
+      // Se abre en el mismo gesto del clic para que el navegador no lo bloquee.
+      window.open(whatsappUrl(buildBookingMessage(data)), "_blank", "noopener,noreferrer");
+      setStatus("whatsapp");
+      return;
+    }
+
+    setStatus("submitting");
     try {
       const res = await fetch("/api/reservas", {
         method: "POST",
@@ -146,8 +158,8 @@ export function BookingForm() {
           para el {formatDateLong(submitted.date)} a las {formatTime(submitted.time)}.
         </p>
         <p className="mx-auto mt-4 max-w-md rounded-2xl bg-white p-4 text-sm leading-relaxed text-ink">
-          <strong>Tu cita aún no está confirmada.</strong> Te contactaremos al {submitted.phone} para confirmarla según la
-          disponibilidad.
+          <strong>Tu cita aún no está confirmada.</strong> Te escribiré al {submitted.phone} para confirmarla según la
+          disponibilidad. Recuerda que se confirma con un abono de {formatPrice(business.deposit)}.
         </p>
         <Button variant="secondary" className="mt-8" onClick={() => setStatus("idle")}>
           Hacer otra solicitud
@@ -204,7 +216,7 @@ export function BookingForm() {
             aria-invalid={!!errors.phone}
             aria-describedby={describedBy("phone")}
             className="field-input"
-            placeholder="Ej.: 555 123 4567"
+            placeholder="Ej.: 6123-4567"
           />
         </Field>
 
@@ -225,7 +237,8 @@ export function BookingForm() {
             </option>
             {services.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.name} · {s.duration}
+                {s.name}
+                {s.duration ? ` · ${s.duration}` : ""}
               </option>
             ))}
           </select>
@@ -296,6 +309,17 @@ export function BookingForm() {
       </div>
 
       <div ref={statusRef} tabIndex={-1} aria-live="polite" className="outline-none">
+        {status === "whatsapp" && submitted && (
+          <Notice tone="info" title="Solo falta enviar el mensaje en WhatsApp">
+            <p>
+              Se abrió WhatsApp con tu solicitud ya escrita. Envía el mensaje para completarla. Si no se abrió, usa este
+              botón:
+            </p>
+            <ButtonLink href={whatsappUrl(buildBookingMessage(submitted))} variant="whatsapp" className="mt-4">
+              <WhatsAppIcon /> Abrir WhatsApp
+            </ButtonLink>
+          </Notice>
+        )}
         {status === "not_configured" && submitted && (
           <Notice tone="info" title="Tu solicitud aún no se ha enviado">
             <p>
@@ -326,10 +350,19 @@ export function BookingForm() {
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
         <Button type="submit" size="lg" disabled={status === "submitting"} className="shrink-0 whitespace-nowrap">
-          {status === "submitting" ? "Enviando…" : "Solicitar cita"}
+          {status === "submitting" ? (
+            "Enviando…"
+          ) : webhookConfigured ? (
+            "Solicitar cita"
+          ) : (
+            <>
+              <WhatsAppIcon /> Enviar por WhatsApp
+            </>
+          )}
         </Button>
         <p className="text-xs leading-relaxed text-ink-soft">
-          Enviar el formulario es una solicitud: tu cita queda confirmada cuando te contactemos.
+          Es una solicitud: tu cita queda confirmada cuando te responda y realices el abono de{" "}
+          {formatPrice(business.deposit)}.
         </p>
       </div>
     </form>

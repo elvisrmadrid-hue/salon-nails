@@ -28,31 +28,33 @@ const sans = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const title = `${business.name} | Manicura, pedicura y diseño de uñas`;
+const title = `${business.name} | Uñas en gel, Builder Gel y Poly Gel en Las Américas, Panamá`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${business.name}` },
   description: business.description,
   keywords: [
-    "salón de uñas",
+    "uñas",
     "manicura",
-    "pedicura",
-    "uñas acrílicas",
-    "uñas en gel",
-    "esmaltado semipermanente",
+    "esmaltado en gel",
+    "builder gel",
+    "soft gel",
+    "poly gel",
     "nail art",
-    business.address.city,
+    "ojo de gato",
+    "uñas Panamá",
+    "Las Américas",
   ],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    locale: "es_ES",
+    locale: "es_PA",
     url: "/",
     siteName: business.name,
     title,
     description: business.description,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `Manicura en ${business.name}` }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: `${business.name} · ${business.tagline}` }],
   },
   twitter: { card: "summary_large_image", title, description: business.description, images: ["/og-image.jpg"] },
   // En modo demostración no se indexa el sitio, para no publicar datos de ejemplo en buscadores.
@@ -60,7 +62,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdf9f6",
+  themeColor: "#f3e0d4",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

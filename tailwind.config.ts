@@ -10,34 +10,38 @@ const config: Config = {
     },
     extend: {
       colors: {
-        // Paleta del salón: rosa pastel, nude, beige, blanco y dorado sutil.
-        cream: "#fdf9f6",
+        // Paleta Mually Nails: durazno, crema y vino (tomada del logo y de la calculadora de referencia).
+        cream: "#fffaf6",
+        // "blush" = vino. 700 es el color principal de la marca.
         blush: {
-          50: "#fdf6f5",
-          100: "#fae9e8",
-          200: "#f4d6d6",
-          300: "#ebbcbe",
-          400: "#dc9ca1",
-          500: "#c97d85",
-          600: "#ad6069",
-          700: "#934d56",
-          800: "#7a414a",
+          50: "#fbf2f1",
+          100: "#f5e1df",
+          200: "#e9c3c0",
+          300: "#d79a98",
+          400: "#b9676c",
+          500: "#9a3f49",
+          600: "#832c37",
+          700: "#72202d",
+          800: "#5c1823",
+          900: "#43111a",
         },
+        // "nude" = durazno. 200 es el fondo de la página.
         nude: {
-          100: "#f5eee7",
-          200: "#ebdfd2",
-          300: "#dcc8b4",
-          400: "#c7aa8e",
+          50: "#fbf4ef",
+          100: "#f8ebe2",
+          200: "#f3e0d4",
+          300: "#e6c9b8",
+          400: "#d2a994",
         },
         gold: {
-          300: "#e3cf9f",
-          400: "#cdb07a",
-          500: "#b8955a",
-          700: "#8a6a33",
+          300: "#e8d3b0",
+          400: "#d2b183",
+          500: "#b8925e",
+          700: "#8a6a3d",
         },
         ink: {
-          DEFAULT: "#3a2e2d",
-          soft: "#655553",
+          DEFAULT: "#3a2a2a",
+          soft: "#6f5b57",
         },
       },
       fontFamily: {
@@ -45,8 +49,8 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        soft: "0 10px 40px -12px rgba(122, 65, 74, 0.18)",
-        card: "0 4px 24px -8px rgba(58, 46, 45, 0.12)",
+        soft: "0 10px 40px -12px rgba(114, 32, 45, 0.22)",
+        card: "0 4px 24px -10px rgba(58, 42, 42, 0.14)",
       },
       borderRadius: {
         arch: "999px 999px 1.5rem 1.5rem",

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import salonImage from "@/assets/images/nosotros-salon.jpg";
-import polishImage from "@/assets/images/nosotros-esmaltes.jpg";
+import logo from "@/assets/brand/logo-mually.png";
+import frenchImage from "@/assets/images/trabajo-french-verde.jpg";
+import { business } from "@/data/business";
 import { about } from "@/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -8,24 +9,18 @@ import { CheckIcon } from "@/components/ui/Icons";
 
 export function About() {
   return (
-    <section id="nosotros" aria-labelledby="nosotros-title" className="overflow-hidden bg-nude-100/60 py-24 lg:py-32">
+    <section id="nosotros" aria-labelledby="nosotros-title" className="overflow-hidden py-24 lg:py-32">
       <div className="container grid items-center gap-16 lg:grid-cols-2 lg:gap-20">
         <div data-reveal className="relative mx-auto w-full max-w-md pb-16 pr-10 lg:max-w-none">
-          <div aria-hidden="true" className="absolute -left-10 -top-10 h-40 w-40 rounded-full border border-gold-400/60" />
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] shadow-soft">
-            <Image
-              src={salonImage}
-              alt="Manicurista aplicando esmalte a una clienta en el salón"
-              fill
-              placeholder="blur"
-              sizes="(min-width: 1024px) 40vw, 90vw"
-              className="object-cover"
-            />
+          <div aria-hidden="true" className="absolute -left-10 -top-10 h-40 w-40 rounded-full border border-blush-300/70" />
+          <div className="card relative flex aspect-[4/5] flex-col items-start justify-start p-10 sm:p-12">
+            <Image src={logo} alt={`Logotipo de ${business.name}`} sizes="(min-width: 1024px) 24rem, 60vw" className="mt-6 h-auto w-3/4" />
+            <p className="mt-8 font-display text-3xl italic text-blush-700">— {about.signature}</p>
           </div>
-          <div className="absolute bottom-0 right-0 aspect-square w-1/2 overflow-hidden rounded-[1.5rem] border-8 border-cream shadow-soft">
+          <div className="absolute bottom-0 right-0 aspect-square w-1/2 overflow-hidden rounded-[1.5rem] border-8 border-nude-200 shadow-soft">
             <Image
-              src={polishImage}
-              alt="Estantería con esmaltes de colores"
+              src={frenchImage}
+              alt="Uñas almendra en verde pistacho con una uña en francés, trabajo de Mually Nails"
               fill
               placeholder="blur"
               sizes="(min-width: 1024px) 20vw, 45vw"
@@ -42,11 +37,8 @@ export function About() {
             ))}
           </div>
 
-          <h3 data-reveal className="mt-10 font-display text-2xl font-semibold text-ink">
-            Nuestro compromiso con la higiene y la calidad
-          </h3>
-          <ul data-reveal className="mt-5 space-y-3">
-            {about.commitments.map((item) => (
+          <ul data-reveal className="mt-8 space-y-3">
+            {about.highlights.map((item) => (
               <li key={item} className="flex gap-3">
                 <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blush-700 text-white">
                   <CheckIcon width={14} height={14} strokeWidth={2.2} />
@@ -56,10 +48,22 @@ export function About() {
             ))}
           </ul>
 
-          <div data-reveal className="mt-10">
-            <ButtonLink href="#reservar" size="lg">
-              Reserva tu momento
+          <div data-reveal className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <ButtonLink href="#cotiza" size="lg" className="shrink-0 whitespace-nowrap">
+              Cotiza tu set
             </ButtonLink>
+            <p className="text-sm text-ink-soft">
+              ¿Buscas papelería creativa o personal shopper desde U.S.? Visita{" "}
+              <a
+                href={business.sister.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blush-700 underline underline-offset-4"
+              >
+                {business.sister.name}
+              </a>
+              .
+            </p>
           </div>
         </div>
       </div>

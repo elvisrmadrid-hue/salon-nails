@@ -1,9 +1,9 @@
 /**
  * Datos del negocio.
  *
- * ⚠️ TODO lo que hay en este archivo son DATOS DE EJEMPLO.
- * Reemplázalos por la información real del salón y luego cambia
- * `demoMode` a `false` para ocultar los avisos de "datos de ejemplo".
+ * Datos tomados de https://sites.google.com/view/muallynails (diciembre 2026).
+ * Mientras `demoMode` sea `true`, el sitio muestra un aviso de que hay
+ * precios y fotos de ejemplo y pide a los buscadores que no lo indexen.
  */
 
 export type DayHours = {
@@ -14,71 +14,78 @@ export type DayHours = {
   hours: { open: string; close: string } | null;
 };
 
+/** Horario flexible publicado: de 8:00 a 20:00, según disponibilidad. */
+const flexible = { open: "08:00", close: "20:00" };
+
 export const business = {
-  /** Muestra avisos de "datos de ejemplo" en el sitio. Cámbialo a false al publicar. */
+  /** Muestra avisos de "precios y fotos de ejemplo". Cámbialo a false cuando todo sea real. */
   demoMode: true,
 
-  name: "Rosé Nail Studio",
-  tagline: "El arte de cuidar tus manos",
+  name: "Mually Nails",
+  tagline: "Beauty with details",
   description:
-    "Salón de uñas especializado en manicura, pedicura, uñas acrílicas, gel y diseños personalizados. Atención personalizada, higiene rigurosa y productos de calidad.",
+    "Estudio de uñas en casa en Las Américas, Panamá. Esmaltado en gel, Builder Gel, Soft Gel y Poly Gel con atención personalizada y diseños a tu gusto.",
 
   /** Idioma y moneda para mostrar precios. */
-  locale: "es-US",
+  locale: "es-PA",
   currency: "USD",
 
+  /** Abono para reservar (se descuenta del total el día de la cita). */
+  deposit: 5,
+
   phone: {
-    display: "+1 (555) 123-4567",
+    display: "+507 6351-6927",
     /** Formato internacional sin espacios para el enlace tel: */
-    tel: "+15551234567",
+    tel: "+50763516927",
   },
 
   whatsapp: {
     /** Número internacional SOLO con dígitos (código de país + número), sin "+" ni espacios. */
-    number: "50769248148",
-    defaultMessage: "¡Hola! Me gustaría recibir información sobre sus servicios.",
+    number: "50763516927",
+    defaultMessage: "¡Hola Mually Nails! Me gustaría programar una cita.",
   },
 
-  email: "hola@ejemplo.com",
+  /** Correo público. Vacío = no se muestra. */
+  email: "",
 
   address: {
-    street: "Av. de las Flores 123, Local 4",
-    city: "Tu Ciudad",
-    region: "Tu Estado",
-    postalCode: "00000",
-    country: "MX",
-    /**
-     * Texto o coordenadas para mostrar el mapa de Google embebido
-     * (ej. "Rosé Nail Studio, Av. de las Flores 123, Tu Ciudad" o "19.4326,-99.1332").
-     * Si está vacío se muestra una tarjeta con la dirección y un enlace a Google Maps.
-     */
+    /** No se publica la dirección exacta: se envía por WhatsApp al confirmar la cita. */
+    street: "Barriada Las Américas",
+    city: "",
+    region: "Panamá",
+    postalCode: "",
+    country: "PA",
+    note: "Te envío la ubicación exacta por WhatsApp al confirmar tu cita.",
+    /** Vacío = no se muestra mapa (la ubicación exacta se comparte por WhatsApp). */
     mapsQuery: "",
   },
 
+  /** Calendario público de Google con los días disponibles (resaltados en rosa). */
+  availabilityCalendarUrl: "https://calendar.google.com/calendar/embed?src=mually.co%40gmail.com&color=%239fe1e7",
+
   hours: [
-    { day: 1, label: "Lunes", hours: { open: "09:00", close: "19:00" } },
-    { day: 2, label: "Martes", hours: { open: "09:00", close: "19:00" } },
-    { day: 3, label: "Miércoles", hours: { open: "09:00", close: "19:00" } },
-    { day: 4, label: "Jueves", hours: { open: "09:00", close: "19:00" } },
-    { day: 5, label: "Viernes", hours: { open: "09:00", close: "20:00" } },
-    { day: 6, label: "Sábado", hours: { open: "09:00", close: "15:00" } },
-    { day: 0, label: "Domingo", hours: null },
+    { day: 1, label: "Lunes", hours: flexible },
+    { day: 2, label: "Martes", hours: flexible },
+    { day: 3, label: "Miércoles", hours: flexible },
+    { day: 4, label: "Jueves", hours: flexible },
+    { day: 5, label: "Viernes", hours: flexible },
+    { day: 6, label: "Sábado", hours: flexible },
+    { day: 0, label: "Domingo", hours: flexible },
   ] as DayHours[],
 
   booking: {
     /** Intervalo entre horarios disponibles en el formulario (minutos). */
     slotMinutes: 30,
     /** Última cita posible: X minutos antes del cierre. */
-    lastSlotBeforeCloseMinutes: 60,
+    lastSlotBeforeCloseMinutes: 90,
     /** Con cuántos días de anticipación máxima se puede pedir cita. */
     maxDaysAhead: 60,
   },
 
-  socials: [
-    { name: "Instagram", url: "https://www.instagram.com/", handle: "@tu_salon" },
-    { name: "Facebook", url: "https://www.facebook.com/", handle: "Tu Salón" },
-    { name: "TikTok", url: "https://www.tiktok.com/", handle: "@tu_salon" },
-  ] as const,
+  socials: [{ name: "Instagram", url: "https://www.instagram.com/mually.nails/", handle: "@Mually.Nails" }] as const,
+
+  /** Proyecto hermano de la dueña. */
+  sister: { name: "Mually.Co", url: "http://mually.co", text: "Papelería creativa y personal shopper desde U.S." },
 };
 
 export type SocialName = (typeof business.socials)[number]["name"];
@@ -86,8 +93,9 @@ export type SocialName = (typeof business.socials)[number]["name"];
 export const navLinks = [
   { href: "#inicio", label: "Inicio" },
   { href: "#servicios", label: "Servicios" },
+  { href: "#cotiza", label: "Cotiza" },
   { href: "#galeria", label: "Galería" },
-  { href: "#nosotros", label: "Nosotros" },
-  { href: "#opiniones", label: "Opiniones" },
-  { href: "#reservar", label: "Contacto" },
+  { href: "#nosotros", label: "Sobre mí" },
+  { href: "#politicas", label: "Políticas" },
+  { href: "#contacto", label: "Contacto" },
 ];

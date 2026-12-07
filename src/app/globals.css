@@ -9,7 +9,7 @@
   }
 
   body {
-    @apply bg-cream font-sans text-ink antialiased;
+    @apply bg-nude-200 font-sans text-ink antialiased;
   }
 
   /* Compensa la cabecera fija al saltar a una sección. */
@@ -27,18 +27,28 @@
   }
 
   dialog::backdrop {
-    background: rgba(35, 26, 26, 0.88);
+    background: rgba(35, 20, 22, 0.88);
     backdrop-filter: blur(4px);
   }
 }
 
 @layer components {
   .eyebrow {
-    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-gold-700;
+    @apply flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-blush-700;
   }
   .eyebrow::before {
     content: "";
-    @apply h-px w-8 bg-gold-500;
+    @apply h-px w-8 bg-blush-400;
+  }
+
+  /* Tarjeta crema con borde suave: la base visual de la calculadora y del resto de secciones. */
+  .card {
+    @apply rounded-3xl border border-nude-300/60 bg-cream shadow-card;
+  }
+
+  /* Círculo numerado de los pasos (01, 02, 03…). */
+  .step-badge {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blush-700 text-sm font-medium text-white;
   }
 
   .field-input {

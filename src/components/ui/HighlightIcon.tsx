@@ -1,7 +1,13 @@
 import type { HighlightIcon } from "@/data/content";
-import { BrushIcon, HeartIcon, ShieldIcon, SparkleIcon } from "@/components/ui/Icons";
+import { BrushIcon, ClockIcon, HeartIcon, ShieldIcon, SparkleIcon } from "@/components/ui/Icons";
 
-const map = { heart: HeartIcon, shield: ShieldIcon, sparkle: SparkleIcon, brush: BrushIcon };
+const map: Record<HighlightIcon, typeof HeartIcon> = {
+  heart: HeartIcon,
+  shield: ShieldIcon,
+  sparkle: SparkleIcon,
+  brush: BrushIcon,
+  clock: ClockIcon,
+};
 
 export function HighlightIconView({ icon }: { icon: HighlightIcon }) {
   const Icon = map[icon];

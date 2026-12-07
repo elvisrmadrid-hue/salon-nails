@@ -2,7 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { business } from "@/data/business";
 import { gallery } from "@/data/gallery";
+import { ExampleBadge } from "@/components/ui/ExampleBadge";
 import { galleryCta } from "@/data/content";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/Button";
@@ -31,13 +33,13 @@ export function Gallery() {
   const current = index === null ? null : gallery[index];
 
   return (
-    <section id="galeria" aria-labelledby="galeria-title" className="py-24 lg:py-32">
+    <section id="galeria" aria-labelledby="galeria-title" className="bg-nude-100 py-24 lg:py-32">
       <div className="container">
         <SectionHeading
           id="galeria-title"
           eyebrow="Galería"
           title="Inspiración para tu próxima cita"
-          description="Estilos, colores y acabados para todos los gustos: del minimalismo más elegante al nail art más atrevido."
+          description="Algunos trabajos de Mually Nails e ideas para tu próximo set. Pronto habrá más fotos de trabajos reales."
         />
 
         <ul className="mt-14 columns-2 gap-4 md:columns-3 md:gap-6">
@@ -47,7 +49,7 @@ export function Gallery() {
                 type="button"
                 onClick={() => open(i)}
                 aria-label={`Ampliar foto: ${item.title}`}
-                className="group relative block w-full overflow-hidden rounded-2xl bg-nude-100"
+                className="group relative block w-full overflow-hidden rounded-2xl bg-nude-200"
               >
                 <Image
                   src={item.src}
@@ -56,6 +58,15 @@ export function Gallery() {
                   sizes="(min-width: 1240px) 390px, (min-width: 768px) 31vw, 47vw"
                   className="h-auto w-full transition duration-700 ease-out group-hover:scale-105"
                 />
+                <span className="absolute left-3 top-3">
+                  {item.isExample ? (
+                    business.demoMode && <ExampleBadge />
+                  ) : (
+                    <span className="inline-flex items-center rounded-full bg-blush-700 px-2.5 py-0.5 text-[0.7rem] font-medium uppercase tracking-wider text-white">
+                      Trabajo real
+                    </span>
+                  )}
+                </span>
                 <span className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/0 to-transparent opacity-100 transition duration-500 md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100" />
                 <span className="absolute inset-x-0 bottom-0 p-3 text-left text-white transition duration-500 md:translate-y-2 md:p-5 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
                   <span className="block font-display text-lg leading-tight md:text-2xl">{item.title}</span>
@@ -68,14 +79,14 @@ export function Gallery() {
 
         <div
           data-reveal
-          className="mt-16 flex flex-col items-center justify-between gap-6 rounded-[2rem] bg-blush-100 px-6 py-10 text-center sm:px-10 md:flex-row md:text-left"
+          className="card mt-16 flex flex-col items-center justify-between gap-6 px-6 py-10 text-center sm:px-10 md:flex-row md:text-left"
         >
           <div>
             <h3 className="font-display text-3xl font-semibold text-ink">{galleryCta.title}</h3>
             <p className="mt-2 max-w-xl text-ink-soft">{galleryCta.text}</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#reservar">Reservar cita</ButtonLink>
+            <ButtonLink href="#cotiza">Cotiza tu set</ButtonLink>
             <ButtonLink href={whatsappUrl(galleryCta.whatsappMessage)} variant="whatsapp" aria-label="Enviar mi inspiración por WhatsApp (se abre en una pestaña nueva)">
               <WhatsAppIcon /> Enviar mi inspiración
             </ButtonLink>
