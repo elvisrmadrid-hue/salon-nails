@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { business } from "@/data/business";
 import { services } from "@/data/services";
 import {
@@ -25,23 +25,24 @@ const FIELD_ORDER: BookingField[] = ["name", "phone", "serviceId", "date", "time
 const isService = (id: string | null): id is string => !!id && services.some((s) => s.id === id);
 const closedDays = business.hours.filter((d) => !d.hours).map((d) => d.label.toLowerCase());
 const dateHint = closedDays.length ? `Cerrado: ${closedDays.join(", ")}.` : undefined;
+const noSubscribe = () => () => {};
 
 export function BookingForm() {
   const [values, setValues] = useState<BookingRequest>(emptyBooking);
   const [errors, setErrors] = useState<BookingErrors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [submitted, setSubmitted] = useState<BookingRequest | null>(null);
-  // La fecha de hoy se calcula en el navegador (zona horaria del cliente).
-  const [today, setToday] = useState("");
+  // La fecha de hoy se calcula en el navegador (zona horaria del cliente); en el servidor queda vacía.
+  const today = useSyncExternalStore(noSubscribe, () => toISODate(new Date()), () => "");
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    setToday(toISODate(new Date()));
-
-    // Permite enlaces como /?servicio=gel#reservar
+    // Permite enlaces como /?servicio=builder-gel#reservar. La URL solo existe en el navegador,
+    // así que se lee después de montar para no provocar diferencias de hidratación.
     const fromUrl = new URLSearchParams(window.location.search).get("servicio");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (isService(fromUrl)) setValues((v) => ({ ...v, serviceId: fromUrl }));
 
     const onSelect = (e: Event) => {

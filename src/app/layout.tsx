@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { business } from "@/data/business";
@@ -57,6 +57,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description: business.description, images: ["/og-image.jpg"] },
   // En modo demostración no se indexa el sitio, para no publicar datos de ejemplo en buscadores.
   robots: business.demoMode ? { index: false, follow: false } : { index: true, follow: true },
+};
+
+export const viewport: Viewport = {
   themeColor: "#fdf9f6",
 };
 
